@@ -5,8 +5,10 @@ import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from .user import Base
+from sqlalchemy.orm import declarative_base
 from config import development
+
+Base = declarative_base()
 
 # Load environment variables
 load_dotenv()

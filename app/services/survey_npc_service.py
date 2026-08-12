@@ -6,7 +6,7 @@ from app.models.survey_question import SurveyQuestion
 from app.models.survey_user_responses import SurveyUserResponse
 from app.models.database import SessionLocal
 
-class SurveyBot:
+class SurveyBotService:
     def __init__(self):
         self.session = SessionLocal()
 
@@ -47,7 +47,7 @@ class SurveyBot:
         self.session.close()
 
 # Example usage:
-# bot = SurveyBot()
+# bot = SurveyBotService()
 # bot.send_question(1)
 # bot.save_response(1, 1, "My response")
 # bot.close()

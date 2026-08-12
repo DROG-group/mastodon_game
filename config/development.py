@@ -4,16 +4,15 @@
 
 import os
 from dotenv import load_dotenv
-from config import development
 
 # Load the .env file
 load_dotenv()
 
 # Fetch database credentials
-DB_NAME = os.getenv("DB_NAME", default=development.DB_NAME)
-DB_USER = os.getenv("DB_USER", default=development.DB_USER)
-DB_PASSWORD = os.getenv("DB_PASSWORD", default=development.DB_PASSWORD)
-DB_HOST = os.getenv("DB_HOST", default=development.DB_HOST)
+DB_NAME = os.getenv("DB_NAME", default="mastodon_game")
+DB_USER = os.getenv("DB_USER", default="postgres")
+DB_PASSWORD = os.getenv("DB_PASSWORD", default="postgres")
+DB_HOST = os.getenv("DB_HOST", default="localhost")
 
 # Construct the DATABASE_URL
 DATABASE_URL = f"postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:5432/{DB_NAME}"

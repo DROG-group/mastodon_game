@@ -3,7 +3,7 @@
 
 import os
 from dotenv import load_dotenv
-import config  # Import the config module
+from . import development, production
 
 # Load the .env file
 load_dotenv()
@@ -12,7 +12,7 @@ load_dotenv()
 env = os.environ.get('MASTODON_GAME_ENV', 'development')
 
 # Dynamically get the configuration based on the environment
-current_config = getattr(config, env)
+current_config = {'development': development, 'production': production}[env]
 
 # Fetch database credentials
 DB_NAME = os.getenv("DB_NAME", default=current_config.DB_NAME)

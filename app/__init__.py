@@ -47,27 +47,26 @@ This package serves as a foundation, ensuring organized and modular code for the
 """
 
 # ... [Your previously provided imports would follow here]
-from .models.npc import npc
+from .models.npc import Bot
 from .models.command import Command
-from .models.database import Database
 from .models.event import Event
-from .models.mentor_npc import Mentornpc
-from .models.status_import import StatusImport
+from .models.mentor_npc import MentorBot
+from .models.status_import import Status
 from .models.story import Story
 from .models.survey_question import SurveyQuestion
-from .models.survey_user_responses import SurveyUserResponses
+from .models.survey_user_responses import SurveyUserResponse
 from .models.user import User
 from .models.world import World
 
 # Importing service modules responsible for the primary game operations
-from .services.npc_service import npcService
+from .services.npc_service import BotService
 from .services.event_service import EventService
 from .services.game_logic import GameLogic
 from .services.mastodon_api import MastodonAPI
-from .services.mentor_npc_service import MentornpcService
+from .services.mentor_npc_service import MentorBotService
 from .services.openai_api import OpenAI_API
 from .services.status_import_service import StatusImportService
-from .services.survey_npc_service import Surveynpc
+from .services.survey_npc_service import SurveyBotService
 from .services.user_service import UserService
 from .services.world_service import WorldService
 

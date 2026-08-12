@@ -3,9 +3,7 @@ venv/
 env/
 all_code.txt
 .DS_Store
-app/__pycache__
-app/models/__pycache__/
-app/services/__pycache__/
-tests/__pycache__/
+__pycache__/
+**/__pycache__/
 .vscode/
 .gitignore
