@@ -2,7 +2,7 @@
 # This module defines the NPC model, representing automated users in the game, 
 # including their attributes and basic behaviors.
 
-class NPC:
+class Bot:
     def __init__(self, username, avatar, bio):
         self.username = username
         self.avatar = avatar

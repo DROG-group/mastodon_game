@@ -2,37 +2,39 @@
 # This module defines the structure and relationships of the game world, including its layers, bots, and events.
 # It provides a hierarchical representation of arcs, meta-arcs, subplots, and the interactions of bots within this world.
 
-from app.models.database import db
+from sqlalchemy import Column, Integer, String, Text, ForeignKey
+from sqlalchemy.orm import relationship, backref
+from .database import Base
 
 # World Model
-class World(db.Model):
+class World(Base):
     __tablename__ = 'worlds'
 
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(255), nullable=False)
-    description = db.Column(db.Text, nullable=True)
-    layers = db.relationship('WorldLayer', backref='world', lazy=True)
-    bots = db.relationship('Bot', backref='world', lazy=True)
+    id = Column(Integer, primary_key=True)
+    name = Column(String(255), nullable=False)
+    description = Column(Text, nullable=True)
+    layers = relationship('WorldLayer', backref='world', lazy=True)
+    bots = relationship('WorldBot', backref='world', lazy=True)
 
 # World Layers Model
-class WorldLayer(db.Model):
+class WorldLayer(Base):
     __tablename__ = 'world_layers'
 
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(255), nullable=False)
-    description = db.Column(db.Text, nullable=True)
-    layer = db.Column(db.String(50), nullable=False)  # Values can be 'Arc', 'MetaArc', 'Subplot'
-    parent_id = db.Column(db.Integer, db.ForeignKey('world_layers.id'), nullable=True)  # For hierarchical relationships
-    world_id = db.Column(db.Integer, db.ForeignKey('worlds.id'), nullable=False)
-    children = db.relationship('WorldLayer', backref=db.backref('parent', remote_side=[id]), lazy=True)
-    events = db.relationship('Event', backref='world_layer', lazy=True)
+    id = Column(Integer, primary_key=True)
+    name = Column(String(255), nullable=False)
+    description = Column(Text, nullable=True)
+    layer = Column(String(50), nullable=False)  # Values can be 'Arc', 'MetaArc', 'Subplot'
+    parent_id = Column(Integer, ForeignKey('world_layers.id'), nullable=True)  # For hierarchical relationships
+    world_id = Column(Integer, ForeignKey('worlds.id'), nullable=False)
+    children = relationship('WorldLayer', backref=backref('parent', remote_side=[id]), lazy=True)
+    events = relationship('Event', backref='world_layer', lazy=True)
 
-# Bot Model
-class Bot(db.Model):
+# World Bot Model
+class WorldBot(Base):
     __tablename__ = 'bots'
 
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(255), nullable=False)
-    role = db.Column(db.String(255), nullable=True)  # Role or backstory of the bot
-    world_id = db.Column(db.Integer, db.ForeignKey('worlds.id'), nullable=False)
-    events = db.relationship('Event', backref='bot', lazy=True)
+    id = Column(Integer, primary_key=True)
+    name = Column(String(255), nullable=False)
+    role = Column(String(255), nullable=True)  # Role or backstory of the bot
+    world_id = Column(Integer, ForeignKey('worlds.id'), nullable=False)
+    events = relationship('Event', backref='bot', lazy=True)
